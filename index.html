@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>iDraft – Your Personal AI Assistant</title>
+<meta name="claude:search" content="iDraft is a personal AI productivity dashboard with a sidebar, todos, reminders, calendar, focus timer, weekly and monthly reports, productivity analytics, build and deployment tracking, a streak and an AI assistant. Monochrome rounded-card design like a habit or productivity tracker app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ececec;--card:#fff;--ink:#111;--mute:#777;--line:#e6e6e6;--chip:#f1f1f1;--c3:#aaa;--acc:#111;--accink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1d1d1d;--ink:#f3f3f3;--mute:#9a9a9a;--line:#2e2e2e;--chip:#2a2a2a;--c3:#666;--acc:#f3f3f3;--accink:#111}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1d1d1d;--ink:#f3f3f3;--mute:#9a9a9a;--line:#2e2e2e;--chip:#2a2a2a;--c3:#666;--acc:#f3f3f3;--accink:#111}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;max-width:1440px;margin:0 auto;padding:16px}
+aside{background:var(--card);border-radius:22px;padding:16px;align-self:start;position:sticky;top:16px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}.logo b{font-size:18px;display:block}.logo small{color:var(--mute);font-size:11px}
+.lg{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:800}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px;padding:11px 12px;background:none;width:100%}
+nav button.on{background:var(--acc);color:var(--accink)}
+.box{background:var(--chip);border-radius:16px;padding:12px;margin-top:14px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+header h1{margin:0;font-size:26px}.sub{margin:0;color:var(--mute)}.hd{flex:1;min-width:200px}
+.sr{position:relative;flex:1;min-width:180px;max-width:360px}.sr input{width:100%;border-radius:999px;padding:11px 16px}
+#res{position:absolute;top:46px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:5;display:none;max-height:260px;overflow:auto}
+#res div{padding:6px 8px}
+.ic{width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card);position:relative}
+.bd{position:absolute;top:-2px;right:-2px;background:var(--acc);color:var(--accink);font-size:10px;border-radius:99px;padding:1px 5px}
+#bp{position:absolute;right:0;top:50px;width:260px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;z-index:5;display:none}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--card);border-radius:22px;padding:16px;min-width:0}.card[hidden]{display:none}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s12{grid-column:span 12}
+@media(max-width:1000px){.s3{grid-column:span 6}.s4,.s5,.s6{grid-column:span 12}}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static}nav{flex-direction:row;flex-wrap:wrap}nav button{width:auto}}
+@media(max-width:480px){.s3{grid-column:span 12}}
+h2{margin:0;font-size:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.big{font-size:26px;font-weight:700}.mute{color:var(--mute);font-size:12px}
+button,input,select{font:inherit;color:var(--ink)}
+button{border:0;border-radius:999px;padding:7px 13px;background:var(--chip);cursor:pointer}button.pri{background:var(--acc);color:var(--accink)}
+input,select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-width:0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row>input[type=text]{flex:1;min-width:120px}
+ul{list-style:none;margin:8px 0 0;padding:0}li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}li:last-child{border:0}
+li .t{flex:1;overflow-wrap:anywhere}li.done .t{text-decoration:line-through;color:var(--mute)}
+.tag{font-size:12px;border-radius:999px;padding:3px 11px;background:var(--chip)}.tag.High{background:var(--acc);color:var(--accink)}
+.x{background:none;padding:2px 8px;color:var(--mute)}.dot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.st{display:flex;gap:12px;align-items:center}.st svg{margin-left:auto}
+.bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+svg text{fill:var(--mute);font-size:11px}.tm{font-variant-numeric:tabular-nums}
+.seg button.on{background:var(--acc);color:var(--accink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{border-radius:12px;padding:8px 0;position:relative}.cal button.on{background:var(--acc);color:var(--accink)}
+.cal i{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--mute)}
+.ai{display:flex;gap:6px;background:var(--chip);border-radius:16px;padding:6px}.ai input{flex:1;border:0;background:none}
+</style></head><body><div class="app">
+<aside><div class="logo"><div class="lg">iD</div><div><b>iDraft</b><small>Your Personal AI Assistant</small></div></div>
+<nav id="nav"></nav>
+<div class="box"><b>👹 Productivity Streak</b><div class="big" id="sk">0 days</div><div class="mute">Keep going!</div><div id="skC"></div></div>
+<div class="box mute" style="text-align:center;font-size:13px">“Small steps make big progress.”</div></aside>
+<main><header><div class="hd"><h1><span id="hi">Good Morning</span>, <span id="nm">Ikes</span> 😈</h1><p class="sub">Stay focused. Achieve more.</p><p class="mute" id="sync">Checking account…</p></div>
+<div class="sr"><input id="q" placeholder="Search anything…  (Ctrl/⌘ + K)" autocomplete="off"><div id="res"></div></div>
+<div style="position:relative"><button class="ic" data-a="bell" aria-label="Reminders">🦇<span class="bd" id="bc">0</span></button><div id="bp"></div></div>
+<button class="ic" data-a="theme" aria-label="Theme">🌑</button><button class="ic" id="av" data-a="nav" data-v="set" aria-label="Settings">IK</button></header>
+<div class="grid">
+<div class="card s3" data-v="dash tech" id="st0"></div><div class="card s3" data-v="dash" id="st1"></div><div class="card s3" data-v="dash reports" id="st2"></div><div class="card s3" data-v="dash tech" id="st3"></div>
+
+<div class="card s6" data-v="dash todos"><div class="top"><h2>💀 Today’s Todos</h2><span class="row"><span class="tm mute" id="tmv">00:00:00</span><button id="tgo" data-a="timer">🔥 Focus</button><button data-a="allT" id="allT">View All →</button></span></div>
+<div class="row"><input type="text" id="tIn" placeholder="Add a task…" maxlength="120"><input type="time" id="tT"><select id="tP"><option>High</option><option selected>Medium</option><option>Low</option></select><button class="pri" data-a="addT">Add</button></div><ul id="tL"></ul></div>
+
+<div class="card s6" data-v="dash reports"><div class="top"><h2>🕷 Weekly Productivity Report</h2><select id="wR"><option value="0">This Week</option><option value="7">Last Week</option></select></div><div id="wk"></div></div>
+
+<div class="card s4" data-v="dash cal"><div class="top"><h2>🦇 Reminders</h2><button data-a="allR" id="allR">View All →</button></div>
+<div class="row"><input type="text" id="rIn" placeholder="Reminder…" maxlength="80"><input type="date" id="rD"><input type="time" id="rT"><button class="pri" data-a="addR">Add</button></div><ul id="rL"></ul></div>
+
+<div class="card s4" data-v="dash ai"><div class="top"><h2>🧿 AI Assistant</h2></div><div class="ai"><input id="aiQ" value="Analyze my productivity and suggest improvements."><button class="pri" data-a="ai" style="border-radius:50%;width:36px;height:36px;padding:0">→</button></div><div class="box" id="aiO"></div></div>
+
+<div class="card s4" data-v="dash tech"><div class="top"><h2>⚔ Technical Report</h2><select id="tM"><option value="0">This Month</option><option value="-1">Last Month</option></select></div><div class="st"><div id="dn"></div><div id="tl" style="flex:1"></div></div><div class="row" style="margin-top:8px"><button data-a="bOk">+ Build passed</button><button data-a="bFail">+ Build failed</button></div></div>
+
+<div class="card s4" data-v="dash reports"><div class="top"><h2>🩸 Monthly Overview</h2><span class="row"><button data-a="mP">‹</button><b id="mN"></b><button data-a="mN">›</button></span></div><div class="big" id="mPc">0%</div><div class="mute">Monthly Goal</div><div class="bar"><i id="mB"></i></div><div id="mW"></div></div>
+
+<div class="card s5" data-v="dash reports"><div class="top"><h2>🔥 Productivity Analytics</h2><span class="seg row" id="anT"><button data-a="an" data-m="d" class="on">Daily</button><button data-a="an" data-m="w">Weekly</button><button data-a="an" data-m="m">Monthly</button></span></div><div id="an"></div></div>
+
+<div class="card s3" data-v="dash reports ai"><div class="top"><h2>😈 Insights</h2><button data-a="ins">View Details →</button></div><ul id="ins"></ul></div>
+
+<div class="card s6" data-v="cal"><div class="top"><h2>Calendar</h2><span class="row"><button data-a="cP">‹</button><b id="cN"></b><button data-a="cNx">›</button></span></div><div class="cal" id="cG"></div></div>
+<div class="card s6" data-v="cal"><h2 id="cD">Day</h2><ul id="cL"></ul></div>
+
+<div class="card s12" data-v="set"><h2>Settings</h2><ul>
+<li><span class="t">Your name</span><input id="sN" maxlength="20"></li>
+<li><span class="t">Monthly goal (tasks)</span><input type="number" id="sG" min="1" max="999" style="width:90px"></li>
+<li><span class="t">Theme</span><select id="sT"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+<li><span class="t">Your data</span><button data-a="exp">Export JSON</button><button data-a="seed">Load 7-day strength plan</button><button data-a="rst" id="rst">Reset all</button></li></ul></div>
+</div></main></div>
+<script>
+const K='idraft.v2';let S={name:'Ikes',todos:[],focus:{},rem:[],builds:[],goal:30,theme:''};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+let db=null,uid=null,ready=false,tmo=null,view='dash',allT=false,allR=false,wOff=0,tOff=0,mOff=0,cOff=0,sel=null,anM='d',more=false,run=false,t0=0,base=0,aiText='';
+const $=i=>document.getElementById(i),setSync=m=>{$('sync').textContent=m};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(db&&ready){clearTimeout(tmo);tmo=setTimeout(()=>db.collection('data/users/'+uid).doc('state').set(JSON.parse(JSON.stringify(S))).then(()=>setSync('Synced to your account')).catch(()=>setSync('Sync failed, saved on this device')),600)}};
+const key=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mkey=o=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);return key(d).slice(0,7)};
+const doneOn=k=>S.todos.filter(t=>t.done&&t.doneDate===k).length,secs=k=>S.focus[k]||0;
+const tgt=()=>Math.max(3,Math.round(S.goal/30));
+const score=k=>Math.min(100,Math.round(Math.min(1,doneOn(k)/tgt())*60+Math.min(1,secs(k)/14400)*40));
+const avg=(a,b)=>{let s=0;for(let i=a;i<b;i++)s+=score(key(ago(i)));return Math.round(s/(b-a))};
+const tm12=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);return String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')};
+const chg=(c,p)=>{const v=p?Math.round((c-p)/p*100):(c?100:0);return(v>=0?'↑ +':'↓ ')+v+'%'};
+const mTasks=m=>S.todos.filter(t=>t.done&&(t.doneDate||'').startsWith(m)).length;
+const mBuilds=m=>{const b=S.builds.filter(x=>x.date.startsWith(m));return{n:b.length,ok:b.filter(x=>x.ok).length}};
+function streak(){let n=0,i=0;const a=k=>doneOn(k)>0||secs(k)>0;if(!a(key()))i=1;while(a(key(ago(i)))){n++;i++}return n}
+function spark(v,w=96,h=34){const mx=Math.max(...v),mn=Math.min(...v),r=mx-mn||1;return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--mute)" stroke-width="2" points="${v.map((x,i)=>(i/(v.length-1)*(w-4)+2)+','+(h-4-(x-mn)/r*(h-8))).join(' ')}"/></svg>`}
+const last7=f=>[...Array(7)].map((_,i)=>f(key(ago(6-i))));
+function line(series,labels,o){const W=520,H=o.h||210,pl=30,pr=14,pt=24,pb=24,pw=W-pl-pr,ph=H-pt-pb,n=labels.length;const X=i=>pl+(n>1?i/(n-1):.5)*pw,Y=v=>pt+ph-v/100*ph;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+[0,25,50,75,100].forEach(g=>s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(g)+4}" text-anchor="end">${g}</text>`);
+labels.forEach((l,i)=>s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${l}</text>`);
+series.forEach((a,j)=>{const p=a.map((v,i)=>X(i)+','+Y(v)).join(' ');if(o.area)s+=`<polygon points="${X(0)},${Y(0)} ${p} ${X(n-1)},${Y(0)}" fill="var(--chip)" opacity=".8"/>`;
+s+=`<polyline fill="none" stroke="${o.col[j]}" stroke-width="2.2" points="${p}"/>`+a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${o.col[j]}"/>`).join('')});
+const L=series[o.lab||0],lv=L[n-1];s+=`<rect x="${X(n-1)-22}" y="${Y(lv)-24}" width="44" height="18" rx="9" fill="var(--acc)"/><text x="${X(n-1)}" y="${Y(lv)-11}" text-anchor="middle" style="fill:var(--accink)">${lv}%</text>`;return s+'</svg>'}
+function render(){
+const h=new Date().getHours(),tk=key(),cm=mkey(0),pm=mkey(-1);$('hi').textContent=h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening';$('nm').textContent=S.name;$('av').textContent=S.name.slice(0,2).toUpperCase();
+const sk=streak();$('sk').textContent=sk+(sk===1?' day':' days');$('skC').innerHTML=spark(last7(score),180,44);
+const b0=mBuilds(cm),b1=mBuilds(pm),f7=[...Array(7)].reduce((s,_,i)=>s+secs(key(ago(i))),0),f14=[...Array(7)].reduce((s,_,i)=>s+secs(key(ago(i+7))),0);
+const C=[['🗡',mTasks(cm),'Tasks This Month',chg(mTasks(cm),mTasks(pm)),last7(doneOn)],['⏳',(secs(tk)/3600).toFixed(1)+'h','Focus Time',chg(f7,f14),last7(k=>secs(k)/3600)],['🩸',score(tk)+'%','Productivity',chg(avg(0,7),avg(7,14)),last7(score)],['☠',b0.n,'Deployments',chg(b0.n,b1.n),last7(k=>S.builds.filter(x=>x.date===k).length)]];
+C.forEach((c,i)=>$('st'+i).innerHTML=`<div class="st"><span class="big">${c[0]}</span><div><div class="big">${c[1]}</div><div class="mute">${c[2]}</div></div>${spark(c[4])}</div><div class="mute" style="text-align:right">${c[3]}</div>`);
+const ord={High:0,Medium:1,Low:2};let tl=S.todos.filter(t=>allT||!t.done||t.doneDate===tk).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||ord[a.pri]-ord[b.pri]);
+$('allT').textContent=allT?'Show today':'View All →';
+$('tL').innerHTML=tl.length?tl.map(t=>`<li class="${t.done?'done':''}"><input type="checkbox" data-a="chk" data-i="${t.id}" ${t.done?'checked':''}><span class="t">${esc(t.text)}</span><span class="mute">${tm12(t.time)}</span><span class="tag ${t.done?'':t.pri}">${t.done?'Done':t.pri}</span><button class="x" data-a="del" data-i="${t.id}">✕</button></li>`).join(''):'<li class="mute">No tasks yet. Add your first one above.</li>';
+let rl=S.rem.filter(r=>allR||r.date>=tk).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('allR').textContent=allR?'Upcoming':'View All →';
+const rd=r=>(r.date===tk?'Today':r.date===key(ago(-1))?'Tomorrow':r.date)+(r.time?' · '+tm12(r.time):'');
+$('rL').innerHTML=rl.length?rl.map(r=>`<li><span class="dot"></span><span class="t">${esc(r.text)}</span><span class="mute">${rd(r)}</span><button class="x" data-a="rdel" data-i="${r.id}">✕</button></li>`).join(''):'<li class="mute">No reminders.</li>';
+const td=S.rem.filter(r=>r.date===tk);$('bc').textContent=td.length;$('bp').innerHTML='<b>Today</b>'+(td.length?td.map(r=>`<div>${esc(r.text)} <span class="mute">${tm12(r.time)}</span></div>`).join(''):'<div class="mute">Nothing due today.</div>');
+const d7=[...Array(7)].map((_,i)=>ago(6-i+wOff)),tv=d7.map(d=>doneOn(key(d))),fv=d7.map(d=>secs(key(d))/3600),mt=Math.max(1,...tv),mf=Math.max(.1,...fv);
+$('wk').innerHTML=`<div class="mute">● Tasks Done &nbsp; <span style="color:var(--mute)">●</span> Focus Time (h) &nbsp; <span style="color:var(--c3)">●</span> Productivity %</div>`+line([d7.map(d=>score(key(d))),tv.map(v=>Math.round(v/mt*100)),fv.map(v=>Math.round(v/mf*100))],d7.map(d=>d.toLocaleDateString('en',{weekday:'short'})),{col:['var(--c3)','var(--ink)','var(--mute)'],lab:0});
+const rw=a=>{const e=a.map(x=>x||0);return e};
+// analytics
+let ser,lb;if(anM==='d'){lb=[...Array(14)].map((_,i)=>ago(13-i).getDate());ser=[...Array(14)].map((_,i)=>score(key(ago(13-i))))}else if(anM==='w'){lb=[...Array(8)].map((_,i)=>'W'+(i+1));ser=[...Array(8)].map((_,i)=>avg((7-i)*7,(8-i)*7))}else{lb=[...Array(6)].map((_,i)=>new Date(new Date().getFullYear(),new Date().getMonth()-5+i,1).toLocaleDateString('en',{month:'short'}));ser=[...Array(6)].map((_,i)=>{const o=i-5,d=new Date(new Date().getFullYear(),new Date().getMonth()+o,1),n=o===0?new Date().getDate():new Date(d.getFullYear(),d.getMonth()+1,0).getDate();let s=0;for(let j=1;j<=n;j++)s+=score(key(new Date(d.getFullYear(),d.getMonth(),j)));return Math.round(s/n)})}
+$('an').innerHTML=line([ser],lb,{col:['var(--ink)'],area:1,h:180});[...$('anT').children].forEach(b=>b.classList.toggle('on',b.dataset.m===anM));
+// monthly
+const mm=mkey(mOff),goal=Math.max(1,+S.goal||30),mc=mTasks(mm),pc=Math.min(100,Math.round(mc/goal*100));$('mN').textContent=new Date(mm+'-01T00:00').toLocaleDateString('en',{month:'short',year:'numeric'});$('mPc').textContent=pc+'%';$('mB').style.width=pc+'%';
+const wb=[0,0,0,0];S.todos.forEach(t=>{if(t.done&&(t.doneDate||'').startsWith(mm))wb[Math.min(3,Math.floor((+t.doneDate.slice(8)-1)/7))]++});const mw=Math.max(1,...wb);
+$('mW').innerHTML='<svg viewBox="0 0 300 100" width="100%">'+wb.map((v,i)=>{const bh=v/mw*56;return`<rect x="${20+i*70}" y="${70-bh}" width="40" height="${bh||2}" rx="6" fill="var(--acc)"/><text x="${40+i*70}" y="${66-bh}" text-anchor="middle">${v||''}</text><text x="${40+i*70}" y="92" text-anchor="middle">Week ${i+1}</text>`}).join('')+'</svg>';
+// tech
+const tb=mBuilds(mkey(tOff)),pb=mBuilds(mkey(tOff-1)),tp=tb.n?Math.round(tb.ok/tb.n*100):0,pp=pb.n?Math.round(pb.ok/pb.n*100):0,cf=2*Math.PI*40;
+$('dn').innerHTML=`<svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--c3)" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ink)" stroke-width="11" stroke-dasharray="${tp/100*cf} ${cf}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" style="font-size:18px;font-weight:700;fill:var(--ink)">${tp}%</text><text x="50" y="65" text-anchor="middle" style="font-size:8px">Build Success</text></svg>`;
+$('tl').innerHTML=`<div>● Successful <b style="float:right">${tp}%</b></div><div style="margin-top:6px"><span style="color:var(--c3)">●</span> Failed <b style="float:right">${tb.n?100-tp:0}%</b></div><div class="mute" style="margin-top:12px">${tp>=pp?'↑ +':'↓ '}${tp-pp}% vs previous month</div><div class="mute">${tb.n} builds logged</div>`;
+// insights
+const L=[`You completed ${mTasks(cm)} task${mTasks(cm)===1?'':'s'} this month (${chg(mTasks(cm),mTasks(pm)).slice(2)} vs last month).`,`Your focus time ${f7>=f14?'increased':'decreased'} by ${Math.abs(Math.round(f14?(f7-f14)/f14*100:(f7?100:0)))}%.`,'Aim for 90%+ productivity next month.'];
+if(more){const o=S.todos.filter(t=>!t.done&&t.pri==='High').length;L.push(`${o} high-priority task${o===1?'':'s'} still open.`,`Streak: ${sk} day${sk===1?'':'s'}. Weekly average score: ${avg(0,7)}%.`)}
+$('ins').innerHTML=L.map(x=>`<li>🩸 ${esc(x)}</li>`).join('');
+$('aiO').textContent=aiText||`You’re ${Math.abs(avg(0,7)-avg(7,14))}% ${avg(0,7)>=avg(7,14)?'more':'less'} productive this week! Try to focus more on deep work.`;
+// calendar
+const cd=new Date();cd.setDate(1);cd.setMonth(cd.getMonth()+cOff);$('cN').textContent=cd.toLocaleDateString('en',{month:'long',year:'numeric'});
+let g=['S','M','T','W','T','F','S'].map(x=>`<b class="mute">${x}</b>`).join('');for(let i=0;i<cd.getDay();i++)g+='<span></span>';
+const dim=new Date(cd.getFullYear(),cd.getMonth()+1,0).getDate();for(let d=1;d<=dim;d++){const k=key(new Date(cd.getFullYear(),cd.getMonth(),d)),act=doneOn(k)||secs(k)||S.rem.some(r=>r.date===k);g+=`<button data-a="day" data-k="${k}" class="${k===(sel||tk)?'on':''}">${d}${act?'<i></i>':''}</button>`}$('cG').innerHTML=g;
+const sk2=sel||tk;$('cD').textContent=sk2;$('cL').innerHTML=[...S.todos.filter(t=>t.done&&t.doneDate===sk2).map(t=>`<li>☠ <span class="t">${esc(t.text)}</span></li>`),...S.rem.filter(r=>r.date===sk2).map(r=>`<li>🦇 <span class="t">${esc(r.text)}</span><span class="mute">${tm12(r.time)}</span></li>`),secs(sk2)?`<li>⏳ Focus: ${(secs(sk2)/3600).toFixed(1)}h</li>`:''].join('')||'<li class="mute">Nothing logged.</li>';
+$('sN').value=S.name;$('sG').value=S.goal;$('sT').value=S.theme||'';
+document.querySelectorAll('.card[data-v]').forEach(c=>{if(c.dataset.v)c.hidden=!c.dataset.v.split(' ').includes(view)});
+$('nav').innerHTML=[['dash','👹 Dashboard'],['cal','🦇 Calendar'],['todos','💀 Todos'],['reports','🕷 Reports'],['ai','🧿 AI Assistant'],['tech','⚔ Tech Insights'],['set','⛓ Settings']].map(n=>`<button data-a="nav" data-v="${n[0]}" class="${n[0]===view?'on':''}">${esc(n[1])}</button>`).join('');
+$('tgo').textContent=run?'☠ Stop':'🔥 Focus';$('tmv').textContent=fmt(live())}
+
+function seed(){
+const N={w:['Workout routine – 30 min strength training','High','07:00'],p:['Protein intake – eat 1.6g per kg bodyweight','High','13:00'],s:['Sleep goal – 7-9 hours nightly','Medium','22:30'],o:['Progressive overload – increase weight/reps weekly','High','07:30'],r:['Recovery day – stretching/mobility work','Low','17:00'],m:['Meal prep – prepare healthy meals','Medium','11:00'],t:['Track progress – log lifts and measurements','Medium','20:00'],h:['Hydration – drink 3+ liters water daily','Low','18:00']};
+S.todos=[];S.focus={};S.rem=[];S.builds=[];S.goal=40;S.seeded=true;let id=1;
+const add=(i,c,done)=>{const n=N[c];S.todos.push({id:id++,text:n[0],pri:n[1],time:n[2],done,doneDate:done?key(ago(i)):null})};
+const wk=['wopshm','wpsht','rpsh','wpshm','wpsh','wpsht'];
+wk.forEach((p,j)=>[...p].forEach(c=>add(6-j,c,true)));
+[...'wmp'].forEach(c=>add(0,c,true));[...'shrt'].forEach(c=>add(0,c,false));
+for(let i=7;i<28;i++){if(i%3===1)continue;[...'wph'].slice(0,i<14?3:i<21?2:1).forEach(c=>add(i,c,true))}
+const fh=[2.4,4.0,3.5,3.8,3.0,3.6,3.2];
+for(let i=0;i<28;i++){if(i>=7&&i%3===1)continue;const h=i<7?fh[i]:i<14?2.6+((i*7)%5)/10:i<21?1.8+(i%3)/10:1.1;S.focus[key(ago(i))]=Math.round(h*3600)}
+const tk=key(),tm=key(ago(-1));
+S.rem=[{id:101,text:'Gym session – progressive overload',date:tk,time:'18:30'},{id:102,text:'Log lifts and measurements',date:tk,time:'20:00'},{id:103,text:'Bedtime – aim for 7-9 hours sleep',date:tk,time:'22:30'},{id:104,text:'Meal prep for the week',date:tm,time:'11:00'}];
+const dm=Math.min(new Date().getDate()-1,8)+1;
+for(let j=0;j<25;j++)S.builds.push({date:key(ago(j%dm)),ok:j%3!==2});
+for(let j=0;j<20;j++)S.builds.push({date:key(ago(new Date().getDate()+j%20)),ok:j%5<3});
+}
+function maybeSeed(){if(!S.todos.length&&!S.seeded){seed();save();render()}}
+function live(){return base+(run?Math.floor((Date.now()-t0)/1000):0)}
+function fmt(s){const p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
+setInterval(()=>{if(run)$('tmv').textContent=fmt(live())},1000);
+function theme(){const r=document.documentElement;S.theme?r.setAttribute('data-theme',S.theme):r.removeAttribute('data-theme')}
+async function askAI(){const o=$('aiO');o.textContent='Thinking…';const q=$('aiQ').value.trim()||'Analyze my productivity and suggest improvements.';
+try{const sm=typeof claude!=='undefined'?await claude.use('sample'):null;
+const open=S.todos.filter(t=>!t.done).slice(0,15).map(t=>t.pri+': '+t.text);
+const p='You are a concise productivity coach inside a personal tracking app. Answer the request using ONLY this data, in at most 90 words, plain text.\nRequest: '+q+'\nProductivity score avg this week '+avg(0,7)+'%, last week '+avg(7,14)+'%. Tasks this month '+mTasks(mkey(0))+', last month '+mTasks(mkey(-1))+'. Focus hours today '+(secs(key())/3600).toFixed(1)+'. Streak '+streak()+' days. Build success this month '+mBuilds(mkey(0)).ok+'/'+mBuilds(mkey(0)).n+'. Open tasks: '+JSON.stringify(open);
+if(sm)await sm(p,{modelTier:'quick',cache:false,onText:({text})=>{aiText=text;o.textContent=text}});else{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p})});if(!r.ok)throw 0;const j=await r.json();aiText=j.text||'';o.textContent=aiText}}catch(e){aiText='';render()}}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t){$('res').style.display='none';if(!e.target.closest('#bp'))$('bp').style.display='none';return}
+const a=t.dataset.a,id=t.dataset.i;let r=true;
+if(a==='nav'){view=t.dataset.v}
+else if(a==='addT'){const v=$('tIn').value.trim();if(!v)return;S.todos.push({id:Date.now(),text:v,pri:$('tP').value,time:$('tT').value,done:false});$('tIn').value='';save()}
+else if(a==='chk'){const x=S.todos.find(z=>z.id==id);x.done=t.checked;x.doneDate=x.done?key():null;save()}
+else if(a==='del'){S.todos=S.todos.filter(z=>z.id!=id);save()}
+else if(a==='addR'){const v=$('rIn').value.trim();if(!v)return;S.rem.push({id:Date.now(),text:v,date:$('rD').value||key(),time:$('rT').value});$('rIn').value='';save()}
+else if(a==='rdel'){S.rem=S.rem.filter(z=>z.id!=id);save()}
+else if(a==='allT')allT=!allT;else if(a==='allR')allR=!allR;
+else if(a==='timer'){if(!run){run=true;t0=Date.now()}else{const k=key();S.focus[k]=secs(k)+live();run=false;base=0;save()}}
+else if(a==='an')anM=t.dataset.m;else if(a==='mP')mOff--;else if(a==='mN')mOff=Math.min(0,mOff+1);else if(a==='cP')cOff--;else if(a==='cNx')cOff++;else if(a==='day')sel=t.dataset.k;
+else if(a==='bOk'||a==='bFail'){S.builds.push({date:key(),ok:a==='bOk'});save()}
+else if(a==='ins')more=!more;
+else if(a==='bell'){const p=$('bp');p.style.display=p.style.display==='block'?'none':'block';r=false}
+else if(a==='theme'){const d=document.documentElement.getAttribute('data-theme')==='dark'||(!S.theme&&matchMedia('(prefers-color-scheme: dark)').matches);S.theme=d?'light':'dark';theme();save()}
+else if(a==='ai'){askAI();r=false}
+else if(a==='exp'){try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(d)await d.save({filename:'idraft-data.json',data:JSON.stringify(S,null,2)});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='idraft-data.json';a.click()}}catch(x){}r=false}
+else if(a==='seed'){seed();save()}
+else if(a==='rst'){if(t.dataset.c){S.todos=[];S.focus={};S.rem=[];S.builds=[];S.seeded=true;save();t.textContent='Reset all';delete t.dataset.c}else{t.dataset.c=1;t.textContent='Tap again to confirm';r=false}}
+if(r)render()});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='wR')wOff=+e.target.value;else if(i==='tM')tOff=+e.target.value;else if(i==='sN')S.name=e.target.value.trim().slice(0,20)||'Ikes';else if(i==='sG')S.goal=Math.max(1,+e.target.value||30);else if(i==='sT'){S.theme=e.target.value;theme()}else return;save();render()});
+$('tIn').onkeydown=e=>{if(e.key==='Enter')document.querySelector('[data-a=addT]').click()};
+$('q').oninput=e=>{const v=e.target.value.trim().toLowerCase(),r=$('res');if(!v){r.style.display='none';return}
+const m=[...S.todos.filter(t=>t.text.toLowerCase().includes(v)).map(t=>'💀 '+t.text),...S.rem.filter(x=>x.text.toLowerCase().includes(v)).map(x=>'🦇 '+x.text)];r.innerHTML=m.length?m.map(x=>`<div>${esc(x)}</div>`).join(''):'<div class="mute">No matches</div>';r.style.display='block'};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('q').focus()}});
+$('rD').value=key();theme();render();
+(async()=>{try{if(typeof claude==='undefined'){setSync('Saved in this browser');return}const u=await claude.use('user'),d=await claude.use('db');if(!u||!d){setSync('Not signed in: saved on this device only');return}
+const id=await u.id();const snap=await d.collection('data/users/'+id).doc('state').get();
+if(!snap.exists&&snap.metadata&&snap.metadata.fromCache){setSync('Offline: saved on this device');return}
+uid=id;db=d;if(snap.exists){S=Object.assign(S,JSON.parse(JSON.stringify(snap.data())));theme()}
+ready=true;if(!snap.exists&&(S.todos.length||S.rem.length))save();render();setSync('Synced to your account')}catch(e){setSync('Account unavailable: saved on this device')}finally{maybeSeed()}})();
+</script></body></html>
